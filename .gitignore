@@ -1,0 +1,30 @@
+# Secrets and private notes
+.env*
+!.env.example
+.vault/
+*.local.md
+.claude/settings.local.json
+
+# Dependencies, builds and caches
+node_modules/
+dist/
+build/
+.next/
+.venv/
+__pycache__/
+coverage/
+
+# Media goes to R2 or Drive; commit the recipe instead
+*.mp4
+*.mov
+*.webm
+*.mkv
+/renders/
+/exports/
+
+.DS_Store
+
+# Runtime data: secret key and event database
+/data/
+/tarpit.toml
+*.egg-info/
