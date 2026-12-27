@@ -1,0 +1,14 @@
+# Same idea as nginx.conf: only bait goes to the tarpit. List only things your site does NOT have.
+example.com {
+	@bait {
+		path_regexp (?i)(^/([^/]+/)?\.(env|git/|svn/|aws/|ssh/|htpasswd)|^/([^/]+/)?wp-config\.php|^/(backup|db|dump|database|db_dump|site|www)[\w-]*\.(zip|sql|sql\.gz|tar\.gz|tgz)$|^/(admin|administrator|wp-admin|wp-login\.php|phpmyadmin|pma)(/|$)|c4[0-9a-f]{22}|^/archive-index/|^/robots\.txt$)
+	}
+	handle @bait {
+		reverse_proxy 127.0.0.1:8080 {
+			flush_interval -1
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}

@@ -1,0 +1,42 @@
+# Copy to tarpit.toml. These are the defaults; delete any line you don't change.
+
+# --- Where things are
+upstream = "http://127.0.0.1:3000"     # your real app
+listen_host = "127.0.0.1"
+listen_port = 8080
+dashboard_host = "127.0.0.1"           # has no login: never expose it
+dashboard_port = 8081
+public_url = "http://localhost:8080"   # your site's address; canary links in decoys point here
+data_dir = "data"                      # secret key, event database, bomb. Create data/KILL to switch every trap off
+enabled = true
+
+# --- Who is hostile
+trusted_proxies = ["127.0.0.0/8", "::1/128"]  # only these may set X-Forwarded-For
+allow_cidrs = []                       # your office, uptime monitors: never trapped
+real_paths = []                        # path prefixes that are real, e.g. an /admin that answers 404 when signed out
+burst_requests = 100                   # more than this many requests...
+burst_seconds = 10.0                   # ...in this long makes a client suspect (logged, still served)
+datacenter_cidrs_file = ""             # one network per line; adds a signal for "browsers" in datacenters
+ja4_header = ""                        # header in which your edge passes the JA4 fingerprint. Your edge must overwrite it
+bad_ja4 = []
+
+# --- Traps
+maze_path = "/archive-index/"          # change it, so bots can't learn the default
+escalate_after = 0                     # answer this many hostile hits with a cheap 404 first
+drip_min_seconds = 10.0
+drip_max_seconds = 30.0
+max_traps = 2000                       # held connections in total; above this, a cheap 404
+max_traps_per_ip = 20
+dump_rows = 200
+
+# --- Canaries
+canary_email_domain = "mail.invalid"   # use a domain you own, with a catch-all inbox, to hear when addresses are used
+aws_canary_key_id = ""                 # a real canary key pair from https://canarytokens.org
+aws_canary_secret = ""
+alert_webhook = ""                     # gets a JSON POST the first time each canary is used
+max_events = 1000000                   # oldest events are deleted above this
+
+# --- Compression bomb: off by default, read docs/decisions.md first
+bomb = false
+bomb_after_hits = 5
+bomb_max_per_ip = 2
