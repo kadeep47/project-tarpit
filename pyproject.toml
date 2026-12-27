@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-tarpit"
+version = "0.1.0"
+description = "A defensive tarpit that wastes hostile bots' time and tells you when they use what they stole"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["aiohttp>=3.10,<4"]
+
+[project.scripts]
+tarpit = "tarpit.__main__:main"
+
+[tool.setuptools]
+packages = ["tarpit"]
